@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    font-family: 'Plus Jakarta Sans', 'Nunito', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Nunito', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+/* Animasi perayaan ringan ramah anak */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Animasi Ringan Pertarungan Monster (RPG Cilik) */
+@keyframes monsterIdle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes lungeRight {
+  0% { transform: translateX(0) scale(1); }
+  40% { transform: translateX(26px) scale(1.1); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes lungeLeft {
+  0% { transform: translateX(0) scale(1); }
+  40% { transform: translateX(-26px) scale(1.1); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes hitShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px) rotate(-4deg); }
+  40% { transform: translateX(7px) rotate(4deg); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+@keyframes shootRight {
+  0% { opacity: 0; transform: translateX(-45px) scale(0.6); }
+  30% { opacity: 1; transform: translateX(0px) scale(1.2); }
+  100% { opacity: 0; transform: translateX(65px) scale(1.35); }
+}
+
+@keyframes shootLeft {
+  0% { opacity: 0; transform: translateX(45px) scale(0.6); }
+  30% { opacity: 1; transform: translateX(0px) scale(1.15); }
+  100% { opacity: 0; transform: translateX(-65px) scale(1.25); }
+}
+
+@keyframes floatUp {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
+  20% { opacity: 1; transform: translate(-50%, -4px) scale(1.05); }
+  100% { opacity: 0; transform: translate(-50%, -26px) scale(1); }
+}
+
+@keyframes confettiFall {
+  0% { opacity: 1; transform: translateY(-10px) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(95px) rotate(260deg); }
+}
+
+.animate-monster-idle {
+  animation: monsterIdle 2.4s ease-in-out infinite;
+}
+
+.animate-lunge-right {
+  animation: lungeRight 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-lunge-left {
+  animation: lungeLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-hit-shake {
+  animation: hitShake 0.42s ease-in-out;
+}
+
+.animate-shoot-right {
+  animation: shootRight 0.48s ease-out forwards;
+}
+
+.animate-shoot-left {
+  animation: shootLeft 0.48s ease-out forwards;
+}
+
+.animate-float-up {
+  animation: floatUp 1.2s ease-out forwards;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 12px;
+  border-radius: 3px;
+  animation: confettiFall 1.6s ease-out infinite;
+}
+
+/* Efek Bingkai Avatar Spesial (Ringan, Pure CSS) */
+@keyframes rainbowShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.frame-glow-amber {
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+}
+
+.frame-glow-galaxy {
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.6);
+}
+
+.frame-glow-royal {
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.7);
+}
+
+.frame-rainbow-ring {
+  background: linear-gradient(120deg, #f43f5e, #f59e0b, #10b981, #0ea5e9, #8b5cf6, #ec4899, #f43f5e);
+  background-size: 260% 260%;
+  animation: rainbowShift 3.5s ease infinite;
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.55);
+}
+
+/* Mode Cetak / PDF yang bersih */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-card {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+}
