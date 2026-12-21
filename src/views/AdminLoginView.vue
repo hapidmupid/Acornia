@@ -6,12 +6,14 @@ import {
   DEFAULT_LOCAL_ADMIN_EMAIL,
   DEFAULT_LOCAL_ADMIN_PASSWORD
 } from '@/stores/auth'
+import { useAppDataStore } from '@/stores/appData'
 import { isSupabaseConfigured } from '@/services/supabaseClient'
 import { ShieldCheck, Mail, Lock, LogIn, ArrowLeft, Sparkles } from 'lucide-vue-next'
 
 const router = useRouter()
 const route = useRoute()
 const auth = useAuthStore()
+const appData = useAppDataStore()
 
 const email = ref('')
 const password = ref('')
@@ -28,6 +30,7 @@ async function handleSubmit() {
   loading.value = true
   try {
     await auth.loginAdmin(email.value, password.value)
+    await appData.loadAll(true)
     const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : '/admin'
     router.replace(redirect)
   } catch (err) {
