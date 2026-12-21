@@ -9,6 +9,7 @@ import {
   scoreToStars,
   calculateEarnedPoints
 } from '@/utils/monsters'
+import { bgmPlayer } from '@/utils/soundEffects'
 
 const GAME_STORAGE_KEY = 'pintarsd_gamification_v1'
 const DEFAULT_OWNED_HEROES = ['fox', 'panda']
@@ -36,6 +37,7 @@ export const useGamificationStore = defineStore('gamification', () => {
   const ownedHeroIds = ref([...DEFAULT_OWNED_HEROES])
   const ownedFrameIds = ref([...DEFAULT_OWNED_FRAMES])
   const soundEnabled = ref(true)
+  const musicEnabled = ref(true)
   const defeatedExamIds = ref([])
   const playedExamDates = ref({}) // { [examId]: 'YYYY-MM-DD' } untuk anti-farming ringan
   const lastReward = ref(null) // untuk ditampilkan di ExamResultView
@@ -70,6 +72,7 @@ export const useGamificationStore = defineStore('gamification', () => {
       streakDays.value = Number(data.streakDays) || 0
       lastPlayedDate.value = data.lastPlayedDate || ''
       soundEnabled.value = data.soundEnabled !== false
+      musicEnabled.value = data.musicEnabled !== false
       defeatedExamIds.value = Array.isArray(data.defeatedExamIds) ? data.defeatedExamIds : []
       playedExamDates.value =
         data.playedExamDates && typeof data.playedExamDates === 'object' ? data.playedExamDates : {}
@@ -114,6 +117,7 @@ export const useGamificationStore = defineStore('gamification', () => {
           ownedHeroIds: ownedHeroIds.value,
           ownedFrameIds: ownedFrameIds.value,
           soundEnabled: soundEnabled.value,
+          musicEnabled: musicEnabled.value,
           defeatedExamIds: defeatedExamIds.value,
           playedExamDates: playedExamDates.value
         })
@@ -182,6 +186,17 @@ export const useGamificationStore = defineStore('gamification', () => {
   function toggleSound() {
     soundEnabled.value = !soundEnabled.value
     save()
+  }
+
+  function toggleMusic() {
+    musicEnabled.value = !musicEnabled.value
+    bgmPlayer.setEnabled(musicEnabled.value)
+    save()
+  }
+
+  function syncMusicWithRoute(routeName) {
+    bgmPlayer.setTrack(routeName === 'monster-battle' ? 'battle' : 'lobby')
+    bgmPlayer.setEnabled(musicEnabled.value)
   }
 
   function isExamDefeated(examId) {
@@ -259,6 +274,7 @@ export const useGamificationStore = defineStore('gamification', () => {
     ownedHeroIds,
     ownedFrameIds,
     soundEnabled,
+    musicEnabled,
     defeatedExamIds,
     lastReward,
     hero,
@@ -274,6 +290,8 @@ export const useGamificationStore = defineStore('gamification', () => {
     buyHero,
     buyFrame,
     toggleSound,
+    toggleMusic,
+    syncMusicWithRoute,
     isExamDefeated,
     recordBattleReward
   }

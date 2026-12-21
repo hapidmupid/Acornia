@@ -19,7 +19,8 @@ import {
   LayoutGrid,
   X,
   ArrowLeft,
-  Sparkles
+  Sparkles,
+  Music
 } from 'lucide-vue-next'
 
 const route = useRoute()
@@ -300,6 +301,20 @@ onBeforeUnmount(() => {
           >
             <LayoutGrid class="w-4 h-4" />
             {{ answeredCount }}/{{ orderedQuestions.length }}
+          </button>
+
+          <button
+            type="button"
+            @click="game.toggleMusic()"
+            class="w-9 h-9 rounded-xl border flex items-center justify-center transition-colors"
+            :class="
+              game.musicEnabled
+                ? 'border-indigo-200 dark:border-indigo-500/40 bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300'
+                : 'border-slate-200 dark:border-slate-700 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+            "
+            :title="game.musicEnabled ? 'Matikan Musik Latar' : 'Nyalakan Musik Latar'"
+          >
+            <Music class="w-4 h-4" :class="{ 'animate-pulse': game.musicEnabled }" />
           </button>
 
           <button

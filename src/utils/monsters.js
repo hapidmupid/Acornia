@@ -267,7 +267,7 @@ export const AVATAR_FRAMES = [
   {
     id: 'rainbow',
     name: 'Pelangi Legenda',
-    description: 'Bingkai pelangi berputar paling langka di PintarSD!',
+    description: 'Bingkai pelangi berputar paling langka di Acronia!',
     rarity: 'legendary',
     price: 1400,
     ornament: '🌈'

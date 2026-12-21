@@ -166,7 +166,7 @@ function isOptionCorrect(question, optKey) {
         <div class="flex items-center justify-between">
           <div>
             <h1 class="font-display text-2xl font-extrabold text-slate-900">
-              PintarSD — {{ printBlankMode ? 'Lembar Latihan Soal' : 'Laporan Hasil & Pembahasan' }}
+              Acronia — {{ printBlankMode ? 'Lembar Latihan Soal' : 'Laporan Hasil & Pembahasan' }}
             </h1>
             <p class="text-sm text-slate-600">
               {{ exam.title }} • {{ subject?.name }} • {{ cls?.name }}

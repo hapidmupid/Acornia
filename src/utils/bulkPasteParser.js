@@ -335,7 +335,7 @@ Tipe soal: ${typeInstruction}
 Tingkat kesulitan: ${difficulty}
 
 Gunakan Bahasa Indonesia yang ramah, jelas, dan mudah dipahami anak SD.
-WAJIB ikuti format persis seperti contoh berikut agar bisa langsung saya tempel ke aplikasi PintarSD:
+WAJIB ikuti format persis seperti contoh berikut agar bisa langsung saya tempel ke aplikasi Acronia:
 
 1. Tulis pertanyaan di sini...
 A. Pilihan A

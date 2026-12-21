@@ -1,10 +1,11 @@
 <script setup>
-import { onMounted, computed } from 'vue'
+import { onMounted, onBeforeUnmount, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useThemeStore } from '@/stores/theme'
 import { useAuthStore } from '@/stores/auth'
 import { useAppDataStore } from '@/stores/appData'
 import { useGamificationStore } from '@/stores/gamification'
+import { bgmPlayer } from '@/utils/soundEffects'
 import AppNavbar from '@/components/AppNavbar.vue'
 import { CheckCircle2, AlertCircle, Info } from 'lucide-vue-next'
 
@@ -16,11 +17,30 @@ const game = useGamificationStore()
 
 const hideNavbar = computed(() => route.name === 'exam-runner' || route.name === 'monster-battle')
 
+function unlockAudio() {
+  bgmPlayer.unlockFromGesture()
+}
+
+watch(
+  () => route.name,
+  (name) => {
+    game.syncMusicWithRoute(name)
+  }
+)
+
 onMounted(async () => {
   theme.initTheme()
   game.load()
+  game.syncMusicWithRoute(route.name)
+  window.addEventListener('pointerdown', unlockAudio, { passive: true })
+  window.addEventListener('keydown', unlockAudio, { passive: true })
   await auth.initAuth()
   await appData.loadAll()
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('pointerdown', unlockAudio)
+  window.removeEventListener('keydown', unlockAudio)
 })
 </script>
 

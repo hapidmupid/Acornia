@@ -1,4 +1,4 @@
-name: Deploy PintarSD to GitHub Pages
+name: Deploy Acronia to GitHub Pages
 
 on:
   push:
